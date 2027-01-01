@@ -1,0 +1,8 @@
+Instrument Extractor
+
+The included note-detection model and accompanying note rules are identified in the source as Basic Pitch by Spotify (Apache License, Version 2.0).
+Project: https://github.com/spotify/basic-pitch
+
+The application downloads ONNX Runtime Web 1.31.1 at runtime.
+ONNX Runtime is distributed separately under the MIT License.
+Project: https://github.com/microsoft/onnxruntime
