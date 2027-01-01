@@ -1,19 +1,21 @@
 # Instrument Extractor
 
-A free, browser-based tool for extracting a playable SFZ instrument, samples and MIDI from a recording of a solo instrument.
+A free browser tool for extracting playable SFZ instruments, audio samples and MIDI from solo recordings.
 
 ## Use
 
-Open the [web app](https://hiandrewfisher.github.io/instrument-extractor/), choose a local recording, then listen to the reconstruction and export SFZ + MIDI or WAV. You can also load an exported SFZ ZIP, use the built-in MIDI selection, import your own MIDI files, or use the on-screen keyboard. Recent reconstruction results are cached in your browser for faster reopening.
+Open the [web app](https://hiandrewfisher.github.io/instrument-extractor/) and choose a local recording. Listen to the reconstruction and export SFZ + MIDI or WAV. You can load an exported SFZ archive, choose a built-in MIDI file, import your own MIDI or play the keyboard. Your browser caches the latest analyses for faster reopening.
 
 ## Privacy
 
-The application performs extraction and playback locally in your browser. It uses zero accounts, analytics, application servers or recording-upload endpoints. Your recordings, filenames, MIDI imports and reconstructed instruments remain in your browser. Exports are saved only when you request them. The local IndexedDB cache stores recent reconstruction results and the public inference runtime; you can clear this storage through your browser's site-data controls.
+Your browser handles extraction and playback. The app runs entirely on the device with zero accounts, analytics, application servers or recording uploads. Recordings, filenames, MIDI imports and reconstructed instruments remain in your browser. Exports save when you request them.
 
-The app downloads a version-pinned ONNX Runtime Web dependency from jsDelivr or unpkg, and the built-in MIDI selection downloads public demo files from its existing MIDI source. Both requests omit credentials and referrers. A restrictive Content Security Policy limits network connections to these public download paths and local blob URLs. Once the runtime initializes, the dependency-download destinations are additionally restricted. The hosting service and dependency CDN may receive ordinary connection metadata (such as an IP address) during page and public asset loading.
+IndexedDB storage holds the latest analyses alongside the public inference runtime. Clear this cache through your browser's site settings.
 
-For a local copy, download index.html from this repository and open it in a compatible modern browser. An internet connection is required to initialize the runtime the first time or select a built-in MIDI file. This is an experimental solo-instrument extraction tool; reconstruction quality varies.
+The app downloads a version-pinned ONNX Runtime Web dependency from jsDelivr or unpkg. The built-in MIDI selection uses its original public file source. Both requests omit credentials and referrers. A Content Security Policy limits network connections to public asset downloads and local blob URLs. The policy restricts runtime downloads further after initialization. Hosting and CDN services may receive connection metadata such as your IP address during asset loading.
+
+For a local copy, download index.html from this repository and open it in a modern browser. Internet access supports initial runtime loading and built-in MIDI downloads. Instrument reconstruction quality varies with each recording.
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Basic Pitch is credited to Spotify; ONNX Runtime Web is a separate MIT-licensed dependency. Built-in MIDI files link to their original external source.
+Apache License 2.0. See the repository's license and notice files. Basic Pitch is a Spotify project. ONNX Runtime Web is a separate MIT-licensed dependency. Built-in MIDI files link to their original external source.
