@@ -12,7 +12,7 @@ Your browser handles extraction and playback. The app runs entirely on the devic
 
 IndexedDB storage holds the latest analyses alongside the public inference runtime. Clear this cache through your browser's site settings.
 
-The app downloads a version-pinned ONNX Runtime Web dependency from jsDelivr or unpkg. The built-in MIDI selection uses its original public file source. Both requests omit credentials and referrers. A Content Security Policy limits network connections to public asset downloads and local blob URLs. The policy restricts runtime downloads further after initialization. Hosting and CDN services may receive connection metadata such as your IP address during asset loading.
+The app downloads a version-pinned ONNX Runtime Web dependency from jsDelivr or unpkg. The built-in MIDI selection uses its original public file source, with a fallback to the same repository. Asset requests omit credentials and referrers. The original runtime and playback network behavior remains available. A recording or archive is read into browser memory before processing. Hosting and CDN services may receive connection metadata such as your IP address during asset loading.
 
 For a local copy, download index.html from this repository and open it in a modern browser. Internet access supports initial runtime loading and built-in MIDI downloads. Instrument reconstruction quality varies with each recording.
 
