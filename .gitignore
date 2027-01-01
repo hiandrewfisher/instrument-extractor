@@ -1,0 +1,23 @@
+# Keep recordings, exported instruments, logs, and local secrets out of version control.
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.aac
+*.aiff
+*.aif
+*.opus
+*.mp4
+*.mov
+*.webm
+*.mid
+*.midi
+*.sfz
+*.zip
+*.log
+*.jsonl
+.env
+.env.*
+.DS_Store
+node_modules/
